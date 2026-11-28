@@ -48,31 +48,57 @@ void main() {
       await tester.tap(find.text('Carta'));
       await tester.pumpAndSettle();
 
+      expect(find.text('Toque no envelope para abrir'), findsOneWidget);
+      await tester.ensureVisible(find.byIcon(Icons.favorite_rounded));
+      await tester.tap(find.byIcon(Icons.favorite_rounded));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
       expect(find.text('Para Você,'), findsOneWidget);
       expect(
         find.textContaining('Eu te amo em cada universo.'),
         findsOneWidget,
       );
+      await tester.tap(find.text('Fechar carta'));
+      await tester.pumpAndSettle();
+      expect(find.text('Toque no envelope para abrir'), findsOneWidget);
 
       await tester.tap(find.text('Carta 2'));
       await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
 
+      expect(find.text('Toque no envelope para abrir'), findsOneWidget);
+      await tester.ensureVisible(find.byIcon(Icons.favorite_rounded));
+      await tester.tap(find.byIcon(Icons.favorite_rounded));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
       expect(find.text('Carta 2 ❤️'), findsOneWidget);
       expect(
         find.textContaining('Queria ter te levado naquele lugar primeiro'),
         findsOneWidget,
       );
       expect(find.text('— Sailor Moon 🌙'), findsOneWidget);
+      await tester.tap(find.text('Fechar carta'));
+      await tester.pumpAndSettle();
+      expect(find.text('Toque no envelope para abrir'), findsOneWidget);
 
       await tester.tap(find.text('Carta 3'));
       await tester.pumpAndSettle();
 
+      expect(find.text('Toque no envelope para abrir'), findsOneWidget);
+      await tester.ensureVisible(find.byIcon(Icons.favorite_rounded));
+      await tester.tap(find.byIcon(Icons.favorite_rounded));
+      await tester.pumpAndSettle();
       expect(find.text('Carta 3'), findsWidgets);
       expect(find.textContaining('Quando quiser, é só ligar'), findsOneWidget);
       expect(
         find.textContaining('a porta nunca estará fechada para você'),
         findsOneWidget,
       );
+      expect(tester.takeException(), isNull);
+
+      await tester.tap(find.text('Fechar carta'));
+      await tester.pumpAndSettle();
+      expect(find.text('Toque no envelope para abrir'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
