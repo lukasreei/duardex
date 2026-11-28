@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/memory_post.dart';
+import '../data/timeline_memories.dart';
 import '../theme/app_colors.dart';
 import '../pages/memory_detail_page.dart';
 
@@ -72,7 +73,7 @@ class TimelineMemoryCard extends StatelessWidget {
                         ClipRRect(
                           borderRadius: BorderRadius.circular(16),
                           child: Image.asset(
-                            memory.imagePath,
+                            memory.coverImagePath,
                             width: compact ? double.infinity : 84,
                             height: compact ? 150 : 104,
                             fit: BoxFit.cover,
@@ -151,7 +152,11 @@ class TimelineMemoryCard extends StatelessWidget {
                         onTap: () => Navigator.of(context).push(
                           PageRouteBuilder<void>(
                             pageBuilder: (_, animation, secondaryAnimation) =>
-                                MemoryDetailPage(memory: memory),
+                                MemoryDetailPage(
+                                  memory: memory,
+                                  memories: timelineMemories,
+                                  initialIndex: timelineMemories.indexOf(memory),
+                                ),
                             transitionsBuilder:
                                 (_, animation, secondaryAnimation, child) =>
                                     FadeTransition(

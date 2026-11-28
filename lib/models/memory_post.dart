@@ -5,6 +5,7 @@ class MemoryPost {
     required this.title,
     required this.description,
     this.videoPath,
+    this.coverPath,
     this.audioPath,
     this.isSpecial = false,
     this.audioStart = Duration.zero,
@@ -16,10 +17,12 @@ class MemoryPost {
   final String title;
   final String description;
   final String? videoPath;
+  final String? coverPath;
   final String? audioPath;
   final bool isSpecial;
   final Duration audioStart;
   final Duration? audioEnd;
 
   bool get isVideo => videoPath != null;
+  String get coverImagePath => coverPath ?? imagePath;
 }

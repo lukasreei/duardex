@@ -9,10 +9,12 @@ class MemoryPostCard extends StatefulWidget {
     super.key,
     required this.memory,
     this.showActions = true,
+    this.onOpen,
   });
 
   final MemoryPost memory;
   final bool showActions;
+  final VoidCallback? onOpen;
 
   @override
   State<MemoryPostCard> createState() => _MemoryPostCardState();
@@ -48,7 +50,7 @@ class _MemoryPostCardState extends State<MemoryPostCard> {
                   ),
                   child: CircleAvatar(
                     radius: 17,
-                    backgroundImage: AssetImage(memory.imagePath),
+                    backgroundImage: AssetImage(memory.coverImagePath),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -113,15 +115,39 @@ class _MemoryPostCardState extends State<MemoryPostCard> {
               ],
             ),
           ),
-          AspectRatio(
-            aspectRatio: 4 / 5,
-            child: memory.isVideo
-                ? _MemoryVideo(path: memory.videoPath!)
-                : Image.asset(
-                    memory.imagePath,
-                    fit: BoxFit.cover,
-                    width: double.infinity,
-                  ),
+          GestureDetector(
+            onTap: widget.onOpen,
+            child: AspectRatio(
+              aspectRatio: 4 / 5,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  memory.isVideo
+                      ? _MemoryVideo(path: memory.videoPath!)
+                      : Image.asset(
+                          memory.coverImagePath,
+                          fit: BoxFit.cover,
+                          width: double.infinity,
+                        ),
+                  if (widget.onOpen != null)
+                    const Positioned(
+                      right: 12,
+                      top: 12,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: Color(0x99000000),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Padding(
+                          padding: EdgeInsets.all(8),
+                          child: Icon(Icons.open_in_full_rounded,
+                              size: 17, color: Colors.white),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 16),

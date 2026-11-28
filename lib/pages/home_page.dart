@@ -7,6 +7,7 @@ import '../widgets/memory_post_card.dart';
 import '../widgets/responsive_content.dart';
 import '../widgets/story_strip.dart';
 import 'letter_page.dart';
+import 'memory_detail_page.dart';
 import 'timeline_page.dart';
 
 class HomePage extends StatefulWidget {
@@ -159,7 +160,18 @@ class _FeedPage extends StatelessWidget {
                         ),
                       );
                     },
-                    child: MemoryPostCard(memory: feedMemories[index]),
+                    child: MemoryPostCard(
+                      memory: feedMemories[index],
+                      onOpen: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => MemoryDetailPage(
+                            memory: feedMemories[index],
+                            memories: feedMemories,
+                            initialIndex: index,
+                          ),
+                        ),
+                      ),
+                    ),
                   );
                 },
               ),
