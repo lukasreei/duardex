@@ -41,9 +41,9 @@ class _LetterPageState extends State<LetterPage> {
                     MediaQuery.sizeOf(context).width < 360 ? 16 : 22,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.surface,
-                    borderRadius: BorderRadius.circular(26),
-                    border: Border.all(color: AppColors.border),
+                    color: AppColors.paper,
+                    borderRadius: BorderRadius.circular(4),
+                    border: Border.all(color: AppColors.paperBorder),
                     boxShadow: const [
                       BoxShadow(
                         color: Color(0x08000000),
@@ -55,12 +55,41 @@ class _LetterPageState extends State<LetterPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      const Row(
+                        children: [
+                          Expanded(
+                            child: Divider(
+                              color: AppColors.paperBorder,
+                              thickness: 1,
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 12),
+                            child: Text(
+                              '✦',
+                              style: TextStyle(
+                                color: AppColors.primary,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Divider(
+                              color: AppColors.paperBorder,
+                              thickness: 1,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 18),
                       Container(
                         width: double.infinity,
-                        padding: const EdgeInsets.all(4),
+                        padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
                         decoration: BoxDecoration(
-                          color: AppColors.surfaceStrong,
-                          borderRadius: BorderRadius.circular(16),
+                          border: Border(
+                            top: BorderSide(color: AppColors.paperBorder),
+                            bottom: BorderSide(color: AppColors.paperBorder),
+                          ),
                         ),
                         child: SegmentedButton<int>(
                           style: ButtonStyle(
@@ -69,12 +98,12 @@ class _LetterPageState extends State<LetterPage> {
                             ),
                             foregroundColor: WidgetStateProperty.resolveWith(
                               (states) => states.contains(WidgetState.selected)
-                                  ? Colors.white
-                                  : AppColors.mutedText,
+                                  ? AppColors.primaryDark
+                                  : AppColors.secondary,
                             ),
                             backgroundColor: WidgetStateProperty.resolveWith(
                               (states) => states.contains(WidgetState.selected)
-                                  ? AppColors.primary
+                                  ? AppColors.highlight
                                   : Colors.transparent,
                             ),
                             padding: const WidgetStatePropertyAll(
@@ -82,7 +111,7 @@ class _LetterPageState extends State<LetterPage> {
                             ),
                             shape: WidgetStatePropertyAll(
                               RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(2),
                               ),
                             ),
                           ),
@@ -94,6 +123,10 @@ class _LetterPageState extends State<LetterPage> {
                             ButtonSegment<int>(
                               value: 1,
                               label: Text('Carta 2'),
+                            ),
+                            ButtonSegment<int>(
+                              value: 2,
+                              label: Text('Carta 3'),
                             ),
                           ],
                           selected: {_selectedLetter},
@@ -111,7 +144,9 @@ class _LetterPageState extends State<LetterPage> {
                           key: ValueKey(_selectedLetter),
                           child: _selectedLetter == 0
                               ? _LetterOneContent()
-                              : const _LetterTwoContent(),
+                              : _selectedLetter == 1
+                              ? const _LetterTwoContent()
+                              : const _LetterThreeContent(),
                         ),
                       ),
                     ],
@@ -135,17 +170,24 @@ class _LetterOneContent extends StatelessWidget {
         Text(
           'Para Você,',
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.w800,
-            color: AppColors.secondary,
+            fontFamily: 'serif',
+            fontWeight: FontWeight.w700,
+            fontSize: 30,
+            height: 1.1,
+            color: AppColors.primaryDark,
           ),
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 12),
+        Container(width: 52, height: 2, color: AppColors.primary),
+        const SizedBox(height: 20),
         Text(
           loveLetter,
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
             color: AppColors.text,
-            fontSize: 18,
-            height: 1.65,
+            fontFamily: 'serif',
+            fontSize: 17,
+            height: 1.75,
+            letterSpacing: 0.1,
           ),
         ),
       ],
@@ -160,18 +202,22 @@ class _LetterTwoContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final paragraphStyle = Theme.of(context).textTheme.bodyLarge?.copyWith(
       color: AppColors.text,
-      fontSize: 18,
-      height: 1.65,
+      fontFamily: 'serif',
+      fontSize: 17,
+      height: 1.75,
+      letterSpacing: 0.1,
     );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Carta 2 ❤️',
+          'Carta 2 ️',
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.w800,
-            color: AppColors.secondary,
+            fontFamily: 'serif',
+            fontWeight: FontWeight.w700,
+            fontSize: 30,
+            color: AppColors.primaryDark,
           ),
         ),
         const SizedBox(height: 18),
@@ -191,6 +237,44 @@ class _LetterTwoContent extends StatelessWidget {
             ),
           ),
         ),
+      ],
+    );
+  }
+}
+
+class _LetterThreeContent extends StatelessWidget {
+  const _LetterThreeContent();
+
+  @override
+  Widget build(BuildContext context) {
+    final paragraphStyle = Theme.of(context).textTheme.bodyLarge?.copyWith(
+      color: AppColors.text,
+      fontFamily: 'serif',
+      fontSize: 17,
+      height: 1.75,
+      letterSpacing: 0.1,
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Carta 3',
+          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+            fontFamily: 'serif',
+            fontWeight: FontWeight.w700,
+            fontSize: 30,
+            color: AppColors.primaryDark,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Container(width: 52, height: 2, color: AppColors.primary),
+        const SizedBox(height: 20),
+        for (var index = 0; index < loveLetter3Paragraphs.length; index++) ...[
+          Text(loveLetter3Paragraphs[index], style: paragraphStyle),
+          if (index != loveLetter3Paragraphs.length - 1)
+            const SizedBox(height: 18),
+        ],
       ],
     );
   }

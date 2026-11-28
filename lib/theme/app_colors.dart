@@ -4,6 +4,8 @@ abstract final class AppColors {
   static const background = Color(0xFFFFFFFF);
   static const surface = Color(0xFFFFFFFF);
   static const surfaceStrong = Color(0xFFF7F7F7);
+  static const paper = Color(0xFFFFFBF3);
+  static const paperBorder = Color(0xFFE9DFC9);
   static const primary = Color(0xFFE1306C);
   static const primaryDark = Color(0xFF262626);
   static const secondary = Color(0xFF737373);

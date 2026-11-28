@@ -63,6 +63,16 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('— Sailor Moon 🌙'), findsOneWidget);
+
+      await tester.tap(find.text('Carta 3'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Carta 3'), findsWidgets);
+      expect(find.textContaining('Quando quiser, é só ligar'), findsOneWidget);
+      expect(
+        find.textContaining('a porta nunca estará fechada para você'),
+        findsOneWidget,
+      );
       expect(tester.takeException(), isNull);
     });
   }

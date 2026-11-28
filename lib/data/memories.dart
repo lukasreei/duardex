@@ -325,3 +325,11 @@ const List<String> loveLetter2Paragraphs = [
   'Ah, e tem mais uma coisa: pretendo cumprir tudo aquilo que te prometi um dia. Não esqueci de nenhuma das coisas que disse, e não quero que você pense que, por tudo o que aconteceu, elas perderam o valor. Algumas coisas podem ter mudado entre nós, mas isso não significa que eu tenha esquecido o que prometi.',
   'Afinal, eu te amo em cada universo, loirinha.',
 ];
+
+const List<String> loveLetter3Paragraphs = [
+  'Quando quiser, é só ligar.',
+  'Quando precisar, é só me chamar.',
+  'Quando quiser me ver, diga. Eu vou até onde for preciso para estar com você.',
+  'E, se algum dia eu me afastar ou pensar em ir embora, basta você me pedir para ficar.',
+  'Talvez eu não esteja sempre por perto, mas quero que saiba que a porta nunca estará fechada para você.',
+];
