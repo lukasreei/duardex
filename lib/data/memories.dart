@@ -47,6 +47,9 @@ const List<MemoryPost> memories = [
   ),
   MemoryPost(
     imagePath: 'assets/memories/foto3.png',
+    audioPath: 'assets/audio/em cada universo.mpeg',
+    audioStart: Duration(seconds: 37),
+    audioEnd: Duration(seconds: 59),
     date: '19 de julho de 2024',
     title: 'busão rumo a Jampa',
     description:
