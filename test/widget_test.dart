@@ -53,6 +53,16 @@ void main() {
         find.textContaining('Eu te amo em cada universo.'),
         findsOneWidget,
       );
+
+      await tester.tap(find.text('Carta 2'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Carta 2 ❤️'), findsOneWidget);
+      expect(
+        find.textContaining('Queria ter te levado naquele lugar primeiro'),
+        findsOneWidget,
+      );
+      expect(find.text('— Sailor Moon 🌙'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

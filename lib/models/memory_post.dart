@@ -7,6 +7,7 @@ class MemoryPost {
     this.videoPath,
     this.audioPath,
     this.audioStart = Duration.zero,
+    this.audioEnd,
   });
 
   final String imagePath;
@@ -16,6 +17,7 @@ class MemoryPost {
   final String? videoPath;
   final String? audioPath;
   final Duration audioStart;
+  final Duration? audioEnd;
 
   bool get isVideo => videoPath != null;
 }

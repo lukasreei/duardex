@@ -42,8 +42,7 @@ const List<MemoryPost> memories = [
     imagePath: 'assets/memories/foto5.png',
     date: '11 de junho de 2024',
     title: 'cinemasss',
-    description:
-        'eu tava meio perdido, mas tinha que demostrar onde andar',
+    description: 'eu tava meio perdido, mas tinha que demostrar onde andar',
   ),
   MemoryPost(
     imagePath: 'assets/memories/foto3.png',
@@ -79,8 +78,7 @@ const List<MemoryPost> memories = [
     imagePath: 'assets/memories/img.png',
     date: '08 de março de 2025',
     title: 'algum role aleatorio',
-    description:
-        'eu nem lembro oq foi, só foi',
+    description: 'eu nem lembro oq foi, só foi',
   ),
   MemoryPost(
     imagePath: 'assets/acaizin.png',
@@ -105,6 +103,9 @@ const List<MemoryPost> memories = [
   ),
   MemoryPost(
     imagePath: 'assets/memories/img_1.png',
+    audioPath: 'assets/audio/beatriz.mpeg',
+    audioStart: Duration(minutes: 3, seconds: 38),
+    audioEnd: Duration(minutes: 4, seconds: 12),
     date: '21 de novembro de 2025',
     title: 'trio',
     description: 'ainda não sei explicar como ela te ama',
@@ -243,7 +244,6 @@ const List<MemoryPost> videoMemories = [
     title: 'niver do capitão jhon',
     description: 'aprendendo andar de motocas',
   ),
-
 ];
 
 const List<MemoryPost> feedMemories = [...memories, ...videoMemories];
@@ -307,3 +307,18 @@ E, entre todas as memórias que existem aqui, a minha favorita sempre será voc�
 Eu te amo em cada universo.
 
 ''';
+
+const List<String> loveLetter2Paragraphs = [
+  'Queria ter te levado naquele lugar primeiro. A vista de lá é incrível, você nem imagina quantas vezes pensei em te levar até lá e mostrar tudo aquilo.',
+  'Mas, enfim, espero de verdade que você tenha gostado do Mirante de Oiteiro. Sei o quanto aquele lugar é incrível e queria muito que você pudesse conhecer essa vista.',
+  'Posso ter sido imaturo ao me afastar, mas acredito firmemente que fiz a coisa certa naquele momento. Você me disse que eu estava te machucando, e eu entendo. Eu sabia que estava machucando você, mas também estava me machucando nesse processo. Então preferi me afastar, porque não queria te perder ainda mais.',
+  'E, sinceramente, não me diga que nada mudou, porque mudou sim kkkkk. Não digo isso como se as coisas fossem simplesmente voltar a ser como eram antes. Afinal, muita coisa aconteceu e não dá para fingir que nada disso existiu.',
+  'O fato é que eu esperava que o ocorrido fosse com qualquer outra pessoa kkkkk, mas né... acontece.',
+  'Só sei que ainda estou aqui para você. Talvez um pouco distante, justamente para evitar que certas coisas se repitam, mas isso não significa que deixei de me importar. Ainda penso em você, ainda torço por você e ainda quero que as coisas deem certo na sua vida.',
+  'E nós dois sabemos que eu menti quando disse que não estava com saudades. Kkkkk. É claro que estava, e talvez ainda esteja mais do que gostaria de admitir.',
+  'Mas eu não posso simplesmente voltar sem um bom motivo, sem que exista algo que realmente faça sentido. mas sempre voltarei quando você estiver precisando de mim. mas  isso também é sobre mim, sobre quem eu sou, sobre quem fui e sobre a forma como processei e ainda processo tudo o que aconteceu.',
+  'Ainda acredito que fui desrespeitado kkkkk. Talvez você ache que isso não tem nada a ver agora, mas, para mim, tem. Existem coisas que eu não posso simplesmente aceitar ou fingir que não aconteceram.',
+  'Mas, apesar de tudo, quero que saiba que sempre estarei aqui para você. Mesmo de longe, mesmo sem estar tão presente quanto antes, meu carinho por você continua existindo.',
+  'Ah, e tem mais uma coisa: pretendo cumprir tudo aquilo que te prometi um dia. Não esqueci de nenhuma das coisas que disse, e não quero que você pense que, por tudo o que aconteceu, elas perderam o valor. Algumas coisas podem ter mudado entre nós, mas isso não significa que eu tenha esquecido o que prometi.',
+  'Afinal, eu te amo em cada universo, loirinha.',
+];

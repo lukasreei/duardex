@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:audioplayers/audioplayers.dart';
@@ -28,6 +29,7 @@ class _StoryViewPageState extends State<StoryViewPage>
   late final AnimationController _progressController;
   late final AnimationController _dragResetController;
   late final AudioPlayer _audioPlayer;
+  StreamSubscription<Duration>? _audioPositionSubscription;
   late int _currentIndex;
   double _dragOffset = 0;
   double _dragResetStart = 0;
@@ -60,6 +62,7 @@ class _StoryViewPageState extends State<StoryViewPage>
 
   @override
   void dispose() {
+    _audioPositionSubscription?.cancel();
     _progressController.dispose();
     _dragResetController.dispose();
     _audioPlayer.dispose();
@@ -68,6 +71,8 @@ class _StoryViewPageState extends State<StoryViewPage>
 
   Future<void> _playCurrentStoryAudio() async {
     await _audioPlayer.stop();
+    await _audioPositionSubscription?.cancel();
+    _audioPositionSubscription = null;
     final audioPath = _memory.audioPath;
     if (audioPath == null) return;
 
@@ -78,6 +83,18 @@ class _StoryViewPageState extends State<StoryViewPage>
       AssetSource(assetPath),
       position: _memory.audioStart,
     );
+    final audioEnd = _memory.audioEnd;
+    if (audioEnd != null) {
+      _audioPositionSubscription = _audioPlayer.onPositionChanged.listen((
+        position,
+      ) {
+        if (position >= audioEnd) {
+          _audioPlayer.stop();
+          _audioPositionSubscription?.cancel();
+          _audioPositionSubscription = null;
+        }
+      });
+    }
   }
 
   void _handleProgressStatus(AnimationStatus status) {
