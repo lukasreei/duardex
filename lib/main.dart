@@ -28,12 +28,27 @@ class LunaApp extends StatelessWidget {
           onSurface: AppColors.text,
         ),
         textTheme: const TextTheme(
-          headlineLarge: TextStyle(fontWeight: FontWeight.w700),
-          headlineSmall: TextStyle(fontWeight: FontWeight.w700),
-          titleLarge: TextStyle(fontWeight: FontWeight.w700),
-          titleMedium: TextStyle(fontWeight: FontWeight.w700),
-          bodyMedium: TextStyle(height: 1.45),
-          bodyLarge: TextStyle(height: 1.5),
+          headlineLarge: TextStyle(
+            fontWeight: FontWeight.w800,
+            letterSpacing: -1.2,
+            color: AppColors.text,
+          ),
+          headlineSmall: TextStyle(
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.4,
+            color: AppColors.text,
+          ),
+          titleLarge: TextStyle(
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.3,
+            color: AppColors.text,
+          ),
+          titleMedium: TextStyle(
+            fontWeight: FontWeight.w700,
+            color: AppColors.text,
+          ),
+          bodyMedium: TextStyle(height: 1.45, color: AppColors.text),
+          bodyLarge: TextStyle(height: 1.5, color: AppColors.text),
         ),
         appBarTheme: const AppBarTheme(
           backgroundColor: AppColors.background,

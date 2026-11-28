@@ -20,153 +20,151 @@ class _MemoryPostCardState extends State<MemoryPostCard> {
   Widget build(BuildContext context) {
     final memory = widget.memory;
 
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(18),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          border: Border.all(
-            color: memory.isVideo ? AppColors.primary : AppColors.border,
-          ),
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0x1AD8A7B1),
-              blurRadius: 24,
-              offset: Offset(0, 14),
-            ),
-          ],
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        color: AppColors.surface,
+        border: Border(
+          top: BorderSide(color: AppColors.border),
+          bottom: BorderSide(color: AppColors.border),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(14),
-              child: Row(
-                children: [
-                  CircleAvatar(
-                    radius: 18,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(2),
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColors.highlight,
+                  ),
+                  child: CircleAvatar(
+                    radius: 17,
                     backgroundImage: AssetImage(memory.imagePath),
                   ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          memory.title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        memory.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontWeight: FontWeight.w800),
+                      ),
+                      Text(
+                        memory.date,
+                        style: const TextStyle(
+                          color: AppColors.mutedText,
+                          fontSize: 12,
                         ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (memory.isVideo) ...[
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 9,
+                      vertical: 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.highlight,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: AppColors.primary),
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.play_circle_fill_rounded,
+                          size: 14,
+                          color: AppColors.secondary,
+                        ),
+                        SizedBox(width: 4),
                         Text(
-                          memory.date,
-                          style: const TextStyle(
-                            color: AppColors.mutedText,
-                            fontSize: 12,
+                          'VÍDEO',
+                          style: TextStyle(
+                            color: AppColors.secondary,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 0.8,
                           ),
                         ),
                       ],
                     ),
                   ),
-                  if (memory.isVideo) ...[
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 9,
-                        vertical: 5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.highlight,
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: AppColors.primary),
-                      ),
-                      child: const Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.play_circle_fill_rounded,
-                            size: 14,
-                            color: AppColors.secondary,
-                          ),
-                          SizedBox(width: 4),
-                          Text(
-                            'VÍDEO',
-                            style: TextStyle(
-                              color: AppColors.secondary,
-                              fontSize: 10,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 0.8,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                  ],
-                  const Icon(
-                    Icons.more_horiz_rounded,
-                    color: AppColors.mutedText,
-                  ),
+                  const SizedBox(width: 8),
                 ],
-              ),
+                const Icon(
+                  Icons.more_horiz_rounded,
+                  color: AppColors.mutedText,
+                ),
+              ],
             ),
-            AspectRatio(
-              aspectRatio: 4 / 5,
-              child: memory.isVideo
-                  ? _MemoryVideo(path: memory.videoPath!)
-                  : Image.asset(
-                      memory.imagePath,
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                    ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        tooltip: 'Curtir memória',
-                        onPressed: () => setState(() => _liked = !_liked),
-                        icon: AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 220),
-                          transitionBuilder: (child, animation) =>
-                              ScaleTransition(scale: animation, child: child),
-                          child: Icon(
-                            _liked
-                                ? Icons.favorite_rounded
-                                : Icons.favorite_border_rounded,
-                            key: ValueKey(_liked),
-                            color: _liked ? AppColors.primary : AppColors.text,
-                          ),
+          ),
+          AspectRatio(
+            aspectRatio: 4 / 5,
+            child: memory.isVideo
+                ? _MemoryVideo(path: memory.videoPath!)
+                : Image.asset(
+                    memory.imagePath,
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                  ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    IconButton(
+                      tooltip: 'Curtir memória',
+                      onPressed: () => setState(() => _liked = !_liked),
+                      icon: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 220),
+                        transitionBuilder: (child, animation) =>
+                            ScaleTransition(scale: animation, child: child),
+                        child: Icon(
+                          _liked
+                              ? Icons.favorite_rounded
+                              : Icons.favorite_border_rounded,
+                          key: ValueKey(_liked),
+                          color: _liked ? AppColors.primary : AppColors.text,
                         ),
                       ),
-                      const Icon(Icons.chat_bubble_outline_rounded),
-                      const SizedBox(width: 14),
-                      const Icon(Icons.send_outlined),
-                      const Spacer(),
-                      const Icon(Icons.bookmark_border_rounded),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    memory.title,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 16,
                     ),
+                    const Icon(Icons.chat_bubble_outline_rounded),
+                    const SizedBox(width: 14),
+                    const Icon(Icons.send_outlined),
+                    const Spacer(),
+                    const Icon(Icons.bookmark_border_rounded),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  memory.title,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 16,
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    memory.description,
-                    style: const TextStyle(color: AppColors.text, fontSize: 14),
-                  ),
-                ],
-              ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  memory.description,
+                  style: const TextStyle(color: AppColors.text, fontSize: 14),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

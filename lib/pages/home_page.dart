@@ -48,6 +48,13 @@ class _HomePageState extends State<HomePage> {
                         labelType: NavigationRailLabelType.all,
                         backgroundColor: AppColors.surface,
                         indicatorColor: AppColors.highlight,
+                        selectedIconTheme: const IconThemeData(
+                          color: AppColors.primaryDark,
+                        ),
+                        selectedLabelTextStyle: const TextStyle(
+                          color: AppColors.primaryDark,
+                          fontWeight: FontWeight.w800,
+                        ),
                         destinations: const [
                           NavigationRailDestination(
                             icon: Icon(Icons.home_outlined),
@@ -91,33 +98,53 @@ class _FeedPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: ResponsiveContent(
-        maxWidth: 720,
+        maxWidth: 640,
         child: CustomScrollView(
           physics: const BouncingScrollPhysics(),
           slivers: [
             SliverAppBar(
               pinned: true,
+              backgroundColor: AppColors.background,
+              surfaceTintColor: Colors.transparent,
+              scrolledUnderElevation: 0,
+              toolbarHeight: 64,
+              titleSpacing: 18,
               title: const Text(
                 'LUNA',
                 style: TextStyle(
                   fontSize: 28,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0,
+                  fontFamily: 'sans-serif',
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: -1.2,
+                  color: AppColors.text,
                 ),
               ),
               actions: const [
                 Padding(
                   padding: EdgeInsets.only(right: 16),
-                  child: Icon(Icons.favorite_rounded, color: AppColors.primary),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: AppColors.highlight,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.all(9),
+                      child: Icon(
+                        Icons.favorite_rounded,
+                        color: AppColors.primary,
+                        size: 19,
+                      ),
+                    ),
+                  ),
                 ),
               ],
             ),
             const SliverToBoxAdapter(child: StoryStrip(memories: memories)),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(14, 10, 14, 24),
+              padding: const EdgeInsets.fromLTRB(0, 4, 0, 28),
               sliver: SliverList.separated(
                 itemCount: feedMemories.length,
-                separatorBuilder: (_, __) => const SizedBox(height: 18),
+                separatorBuilder: (_, __) => const SizedBox(height: 8),
                 itemBuilder: (context, index) {
                   return TweenAnimationBuilder<double>(
                     tween: Tween(begin: 0, end: 1),

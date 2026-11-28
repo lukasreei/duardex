@@ -5,7 +5,7 @@ import 'package:luna/data/memories.dart';
 
 void main() {
   test('all memory media assets exist and are not empty', () {
-    expect(memories, hasLength(30));
+    expect(memories, hasLength(29));
     expect(videoMemories, hasLength(5));
 
     final paths = <String>{
@@ -29,7 +29,7 @@ void main() {
     expect(byTitle['O começo']?.audioPath, 'assets/audio/yellow.mpeg');
     expect(byTitle['O começo']?.audioStart, const Duration(seconds: 32));
     expect(
-      byTitle['Um dia guardado']?.audioStart,
+      byTitle['que dia ein']?.audioStart,
       const Duration(minutes: 2, seconds: 36),
     );
     expect(

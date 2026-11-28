@@ -12,13 +12,13 @@ class StoryStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 126,
+      height: 116,
       child: ListView.separated(
         physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
+        padding: const EdgeInsets.fromLTRB(18, 8, 18, 12),
         scrollDirection: Axis.horizontal,
         itemCount: memories.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 14),
+        separatorBuilder: (_, __) => const SizedBox(width: 12),
         itemBuilder: (context, index) =>
             _StoryBubble(memories: memories, index: index),
       ),
@@ -58,21 +58,23 @@ class _StoryBubble extends StatelessWidget {
         child: Column(
           children: [
             Container(
-              padding: const EdgeInsets.all(3),
+              padding: const EdgeInsets.all(2.5),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
                   colors: [
                     AppColors.primary,
                     AppColors.highlight,
-                    AppColors.secondary,
+                    AppColors.accent,
                   ],
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.primary.withValues(alpha: 0.24),
-                    blurRadius: 16,
-                    offset: const Offset(0, 8),
+                    color: AppColors.primary.withValues(alpha: 0.16),
+                    blurRadius: 12,
+                    offset: const Offset(0, 6),
                   ),
                 ],
               ),
@@ -85,19 +87,23 @@ class _StoryBubble extends StatelessWidget {
                 child: Hero(
                   tag: 'story-$index-${memory.imagePath}',
                   child: CircleAvatar(
-                    radius: 30,
+                    radius: 31,
                     backgroundImage: AssetImage(memory.imagePath),
                   ),
                 ),
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 7),
             Text(
               memory.title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 12, color: AppColors.mutedText),
+              style: const TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: AppColors.mutedText,
+              ),
             ),
           ],
         ),

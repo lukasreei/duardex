@@ -22,22 +22,32 @@ class _LetterPageState extends State<LetterPage> {
         child: CustomScrollView(
           physics: const BouncingScrollPhysics(),
           slivers: [
-            const SliverAppBar(pinned: true, title: Text('Carta')),
+            const SliverAppBar(
+              pinned: true,
+              backgroundColor: AppColors.background,
+              surfaceTintColor: Colors.transparent,
+              scrolledUnderElevation: 0,
+              titleSpacing: 18,
+              title: Text(
+                'Carta',
+                style: TextStyle(fontWeight: FontWeight.w800),
+              ),
+            ),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(22, 26, 22, 40),
+              padding: const EdgeInsets.fromLTRB(18, 18, 18, 40),
               sliver: SliverToBoxAdapter(
                 child: Container(
                   padding: EdgeInsets.all(
-                    MediaQuery.sizeOf(context).width < 360 ? 18 : 24,
+                    MediaQuery.sizeOf(context).width < 360 ? 16 : 22,
                   ),
                   decoration: BoxDecoration(
                     color: AppColors.surface,
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(26),
                     border: Border.all(color: AppColors.border),
                     boxShadow: const [
                       BoxShadow(
-                        color: Color(0x1AD8A7B1),
-                        blurRadius: 26,
+                        color: Color(0x1430292B),
+                        blurRadius: 30,
                         offset: Offset(0, 16),
                       ),
                     ],
@@ -45,17 +55,54 @@ class _LetterPageState extends State<LetterPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SegmentedButton<int>(
-                        segments: const [
-                          ButtonSegment<int>(value: 0, label: Text('Carta 1')),
-                          ButtonSegment<int>(value: 1, label: Text('Carta 2')),
-                        ],
-                        selected: {_selectedLetter},
-                        onSelectionChanged: (selection) {
-                          setState(() => _selectedLetter = selection.first);
-                        },
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          color: AppColors.surfaceStrong,
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: SegmentedButton<int>(
+                          style: ButtonStyle(
+                            side: const WidgetStatePropertyAll(
+                              BorderSide(color: Colors.transparent),
+                            ),
+                            foregroundColor: WidgetStateProperty.resolveWith(
+                              (states) => states.contains(WidgetState.selected)
+                                  ? Colors.white
+                                  : AppColors.mutedText,
+                            ),
+                            backgroundColor: WidgetStateProperty.resolveWith(
+                              (states) => states.contains(WidgetState.selected)
+                                  ? AppColors.primary
+                                  : Colors.transparent,
+                            ),
+                            padding: const WidgetStatePropertyAll(
+                              EdgeInsets.symmetric(vertical: 12),
+                            ),
+                            shape: WidgetStatePropertyAll(
+                              RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                          ),
+                          segments: const [
+                            ButtonSegment<int>(
+                              value: 0,
+                              label: Text('Carta 1'),
+                            ),
+                            ButtonSegment<int>(
+                              value: 1,
+                              label: Text('Carta 2'),
+                            ),
+                          ],
+                          selected: {_selectedLetter},
+                          onSelectionChanged: (selection) {
+                            setState(() => _selectedLetter = selection.first);
+                          },
+                        ),
                       ),
-                      const SizedBox(height: 18),
+                      const SizedBox(height: 24),
                       AnimatedSwitcher(
                         duration: const Duration(milliseconds: 320),
                         switchInCurve: Curves.easeOutCubic,

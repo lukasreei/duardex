@@ -21,7 +21,7 @@ class TimelineMemoryCard extends StatelessWidget {
       children: [
         if (!isFirst)
           const Positioned(
-            left: 16,
+            left: 17,
             top: 0,
             height: 22,
             child: VerticalDivider(
@@ -32,7 +32,7 @@ class TimelineMemoryCard extends StatelessWidget {
           ),
         if (!isLast)
           const Positioned(
-            left: 16,
+            left: 17,
             top: 35,
             bottom: 0,
             child: VerticalDivider(
@@ -42,15 +42,17 @@ class TimelineMemoryCard extends StatelessWidget {
             ),
           ),
         Positioned(
-          left: 10,
+          left: 11,
           top: 21,
           child: Container(
-            width: 15,
-            height: 15,
+            width: 14,
+            height: 14,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: AppColors.primary,
-              border: Border.all(color: AppColors.background, width: 2),
+              gradient: const LinearGradient(
+                colors: [AppColors.primary, AppColors.accent],
+              ),
+              border: Border.all(color: AppColors.background, width: 3),
             ),
           ),
         ),
@@ -65,7 +67,7 @@ class TimelineMemoryCard extends StatelessWidget {
                   builder: (context, constraints) {
                     final compact = constraints.maxWidth < 390;
                     final image = ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(16),
                       child: Image.asset(
                         memory.imagePath,
                         width: compact ? double.infinity : 84,
@@ -104,11 +106,18 @@ class TimelineMemoryCard extends StatelessWidget {
                     );
 
                     return Container(
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
                         color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(20),
                         border: Border.all(color: AppColors.border),
+                        boxShadow: const [
+                          BoxShadow(
+                            color: Color(0x1030292B),
+                            blurRadius: 18,
+                            offset: Offset(0, 8),
+                          ),
+                        ],
                       ),
                       child: compact
                           ? Column(
