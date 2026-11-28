@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/memory_post.dart';
 import '../theme/app_colors.dart';
+import '../pages/memory_detail_page.dart';
 
 class TimelineMemoryCard extends StatelessWidget {
   const TimelineMemoryCard({
@@ -66,14 +67,29 @@ class TimelineMemoryCard extends StatelessWidget {
                 child: LayoutBuilder(
                   builder: (context, constraints) {
                     final compact = constraints.maxWidth < 390;
-                    final image = ClipRRect(
-                      borderRadius: BorderRadius.circular(16),
-                      child: Image.asset(
-                        memory.imagePath,
-                        width: compact ? double.infinity : 84,
-                        height: compact ? 150 : 104,
-                        fit: BoxFit.cover,
-                      ),
+                    final image = Stack(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(16),
+                          child: Image.asset(
+                            memory.imagePath,
+                            width: compact ? double.infinity : 84,
+                            height: compact ? 150 : 104,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                        if (memory.isVideo)
+                          const Positioned(
+                            right: 8,
+                            bottom: 8,
+                            child: Icon(
+                              Icons.play_circle_fill_rounded,
+                              color: Colors.white,
+                              size: 25,
+                              shadows: [Shadow(blurRadius: 6)],
+                            ),
+                          ),
+                      ],
                     );
                     final details = Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,6 +111,29 @@ class TimelineMemoryCard extends StatelessWidget {
                             fontWeight: FontWeight.w800,
                           ),
                         ),
+                        if (memory.isSpecial)
+                          const Padding(
+                            padding: EdgeInsets.only(top: 5),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.favorite_rounded,
+                                  size: 13,
+                                  color: AppColors.primary,
+                                ),
+                                SizedBox(width: 4),
+                                Text(
+                                  'Especial',
+                                  style: TextStyle(
+                                    color: AppColors.primaryDark,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         const SizedBox(height: 7),
                         Text(
                           memory.description,
@@ -105,29 +144,56 @@ class TimelineMemoryCard extends StatelessWidget {
                       ],
                     );
 
-                    return Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: AppColors.surface,
+                    return Material(
+                      color: Colors.transparent,
+                      child: InkWell(
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: AppColors.border),
+                        onTap: () => Navigator.of(context).push(
+                          PageRouteBuilder<void>(
+                            pageBuilder: (_, animation, secondaryAnimation) =>
+                                MemoryDetailPage(memory: memory),
+                            transitionsBuilder:
+                                (_, animation, secondaryAnimation, child) =>
+                                    FadeTransition(
+                                      opacity: animation,
+                                      child: ScaleTransition(
+                                        scale: Tween<double>(begin: .98, end: 1)
+                                            .animate(
+                                              CurvedAnimation(
+                                                parent: animation,
+                                                curve: Curves.easeOutCubic,
+                                              ),
+                                            ),
+                                        child: child,
+                                      ),
+                                    ),
+                          ),
+                        ),
+                        child: Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: AppColors.surface,
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(color: AppColors.border),
+                          ),
+                          child: compact
+                              ? Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    image,
+                                    const SizedBox(height: 12),
+                                    details,
+                                  ],
+                                )
+                              : Row(
+                                  children: [
+                                    image,
+                                    const SizedBox(width: 14),
+                                    Expanded(child: details),
+                                  ],
+                                ),
+                        ),
                       ),
-                      child: compact
-                          ? Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                image,
-                                const SizedBox(height: 12),
-                                details,
-                              ],
-                            )
-                          : Row(
-                              children: [
-                                image,
-                                const SizedBox(width: 14),
-                                Expanded(child: details),
-                              ],
-                            ),
                     );
                   },
                 ),

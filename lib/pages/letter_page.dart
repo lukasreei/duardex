@@ -219,7 +219,7 @@ class _EnvelopeScene extends StatelessWidget {
   static const _captions = [
     'Uma lembrança guardada para você',
     'Uma carta para ler com calma',
-    'Um carinho em forma de carta',
+    'só chamar',
   ];
 
   @override

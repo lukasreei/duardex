@@ -6,6 +6,7 @@ class MemoryPost {
     required this.description,
     this.videoPath,
     this.audioPath,
+    this.isSpecial = false,
     this.audioStart = Duration.zero,
     this.audioEnd,
   });
@@ -16,6 +17,7 @@ class MemoryPost {
   final String description;
   final String? videoPath;
   final String? audioPath;
+  final bool isSpecial;
   final Duration audioStart;
   final Duration? audioEnd;
 

@@ -5,9 +5,14 @@ import '../models/memory_post.dart';
 import '../theme/app_colors.dart';
 
 class MemoryPostCard extends StatefulWidget {
-  const MemoryPostCard({super.key, required this.memory});
+  const MemoryPostCard({
+    super.key,
+    required this.memory,
+    this.showActions = true,
+  });
 
   final MemoryPost memory;
+  final bool showActions;
 
   @override
   State<MemoryPostCard> createState() => _MemoryPostCardState();
@@ -123,32 +128,33 @@ class _MemoryPostCardState extends State<MemoryPostCard> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    IconButton(
-                      tooltip: 'Curtir memória',
-                      onPressed: () => setState(() => _liked = !_liked),
-                      icon: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 220),
-                        transitionBuilder: (child, animation) =>
-                            ScaleTransition(scale: animation, child: child),
-                        child: Icon(
-                          _liked
-                              ? Icons.favorite_rounded
-                              : Icons.favorite_border_rounded,
-                          key: ValueKey(_liked),
-                          color: _liked ? AppColors.primary : AppColors.text,
+                if (widget.showActions)
+                  Row(
+                    children: [
+                      IconButton(
+                        tooltip: 'Curtir memória',
+                        onPressed: () => setState(() => _liked = !_liked),
+                        icon: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 220),
+                          transitionBuilder: (child, animation) =>
+                              ScaleTransition(scale: animation, child: child),
+                          child: Icon(
+                            _liked
+                                ? Icons.favorite_rounded
+                                : Icons.favorite_border_rounded,
+                            key: ValueKey(_liked),
+                            color: _liked ? AppColors.primary : AppColors.text,
+                          ),
                         ),
                       ),
-                    ),
-                    const Icon(Icons.chat_bubble_outline_rounded),
-                    const SizedBox(width: 14),
-                    const Icon(Icons.send_outlined),
-                    const Spacer(),
-                    const Icon(Icons.bookmark_border_rounded),
-                  ],
-                ),
-                const SizedBox(height: 8),
+                      const Icon(Icons.chat_bubble_outline_rounded),
+                      const SizedBox(width: 14),
+                      const Icon(Icons.send_outlined),
+                      const Spacer(),
+                      const Icon(Icons.bookmark_border_rounded),
+                    ],
+                  ),
+                if (widget.showActions) const SizedBox(height: 8),
                 Text(
                   memory.title,
                   style: const TextStyle(

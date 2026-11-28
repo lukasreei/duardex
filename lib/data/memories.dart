@@ -3,6 +3,7 @@ import '../models/memory_post.dart';
 const List<MemoryPost> memories = [
   MemoryPost(
     imagePath: 'assets/memories/foto1.png',
+    isSpecial: true,
     audioPath: 'assets/audio/yellow.mpeg',
     audioStart: Duration(seconds: 32),
     date: '12 de março de 2024',
@@ -192,6 +193,7 @@ const List<MemoryPost> memories = [
   ),
   MemoryPost(
     imagePath: 'assets/memories/img_10.png',
+    isSpecial: true,
     date: '18 de fevereiro de 2026',
     title: 'FELIZ ANIVERSÁRIOOOO',
     description:

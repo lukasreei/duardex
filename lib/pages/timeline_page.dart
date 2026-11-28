@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../data/memories.dart';
+import '../data/timeline_memories.dart';
 import '../theme/app_colors.dart';
 import '../widgets/timeline_memory_card.dart';
 import '../widgets/responsive_content.dart';
@@ -10,6 +10,21 @@ class TimelinePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final groups = timelineMemoriesByYear;
+    final entries = <Widget>[];
+    for (final group in groups.entries) {
+      entries.add(_YearDivider(year: group.key));
+      for (var index = 0; index < group.value.length; index++) {
+        entries.add(
+          TimelineMemoryCard(
+            memory: group.value[index],
+            isFirst: index == 0,
+            isLast: index == group.value.length - 1,
+          ),
+        );
+      }
+    }
+
     return SafeArea(
       child: ResponsiveContent(
         maxWidth: 820,
@@ -53,19 +68,46 @@ class TimelinePage extends StatelessWidget {
             ),
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(18, 18, 18, 32),
-              sliver: SliverList.builder(
-                itemCount: memories.length,
-                itemBuilder: (context, index) {
-                  return TimelineMemoryCard(
-                    memory: memories[index],
-                    isFirst: index == 0,
-                    isLast: index == memories.length - 1,
-                  );
-                },
-              ),
+              sliver: SliverList(delegate: SliverChildListDelegate(entries)),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _YearDivider extends StatelessWidget {
+  const _YearDivider({required this.year});
+
+  final String year;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(34, 18, 0, 12),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+            decoration: BoxDecoration(
+              color: AppColors.paper,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: AppColors.paperBorder),
+            ),
+            child: Text(
+              year,
+              style: const TextStyle(
+                color: AppColors.primaryDark,
+                fontSize: 17,
+                fontWeight: FontWeight.w900,
+                letterSpacing: .3,
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          const Expanded(child: Divider(color: AppColors.paperBorder)),
+        ],
       ),
     );
   }
