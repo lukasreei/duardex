@@ -142,6 +142,9 @@ const List<MemoryPost> memories = [
   ),
   MemoryPost(
     imagePath: 'assets/memories/img_5.png',
+    audioPath: 'assets/audio/hoje ela chorou.mpeg',
+    audioStart: Duration(minutes: 1, seconds: 45),
+    audioEnd: Duration(minutes: 2, seconds: 22),
     date: '11 de outubro de 2025',
     title: 'Leveza é o que diz essa foto akakak',
     description: 'indescritível',

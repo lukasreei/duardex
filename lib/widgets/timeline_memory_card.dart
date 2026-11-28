@@ -111,13 +111,6 @@ class TimelineMemoryCard extends StatelessWidget {
                         color: AppColors.surface,
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(color: AppColors.border),
-                        boxShadow: const [
-                          BoxShadow(
-                            color: Color(0x1030292B),
-                            blurRadius: 18,
-                            offset: Offset(0, 8),
-                          ),
-                        ],
                       ),
                       child: compact
                           ? Column(

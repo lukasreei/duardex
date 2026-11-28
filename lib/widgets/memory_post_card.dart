@@ -352,9 +352,9 @@ class _MemoryVideoState extends State<_MemoryVideo> {
                           border: Border.all(color: Colors.white70, width: 2),
                           boxShadow: const [
                             BoxShadow(
-                              color: Color(0x668B6F8E),
-                              blurRadius: 28,
-                              spreadRadius: 2,
+                              color: Color(0x1F000000),
+                              blurRadius: 12,
+                              spreadRadius: 0,
                             ),
                           ],
                         ),

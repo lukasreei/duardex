@@ -46,9 +46,9 @@ class _LetterPageState extends State<LetterPage> {
                     border: Border.all(color: AppColors.border),
                     boxShadow: const [
                       BoxShadow(
-                        color: Color(0x1430292B),
-                        blurRadius: 30,
-                        offset: Offset(0, 16),
+                        color: Color(0x08000000),
+                        blurRadius: 12,
+                        offset: Offset(0, 4),
                       ),
                     ],
                   ),
@@ -168,7 +168,7 @@ class _LetterTwoContent extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Carta 2 ️',
+          'Carta 2 ❤️',
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.w800,
             color: AppColors.secondary,
