@@ -512,7 +512,7 @@ class _PaperLetter extends StatelessWidget {
     final title = index == 0
         ? 'Para Você,'
         : index == 1
-        ? 'Carta 2 ❤️'
+        ? 'Carta 2'
         : 'Carta 3';
     final paragraphs = _paragraphsFor(index);
     return Container(
@@ -576,7 +576,7 @@ class _PaperLetter extends StatelessWidget {
           if (index == 1) ...[
             const SizedBox(height: 33),
             _AnimatedSignature(
-              text: '— Sailor Moon 🌙',
+              text: '🌙',
               detail: palette.detail,
             ),
           ],
